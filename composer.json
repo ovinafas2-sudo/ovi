@@ -1,0 +1,22 @@
+{
+    "name": "learning/booking-system",
+    "description": "Learning Project , Timing reserve with OOP",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Booking\\Domain\\": "src/Domain"
+        }
+    },
+    "authors": [
+        {
+            "name": "Reza Lael",
+            "email": "rezalaal@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.3"
+    },
+    "scripts": {
+        "test": "php tests/run.php"
+    }
+}
