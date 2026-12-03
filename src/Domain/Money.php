@@ -31,6 +31,21 @@ class Money
 
     public static function zero()
     {
+
+    }
+
+    public function add()
+    {
+
+    }
+
+    public function subtract()
+    {
+
+    }
+
+    public function equals()
+    {
         
     }
 }
