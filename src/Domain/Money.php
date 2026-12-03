@@ -7,18 +7,31 @@ class Money
 {
     private readonly int $amount; // Price
     private readonly string $currency; // Currency - Rial, Toman, Dollar
-    public static function of(int $amount)
-    {
+
+    public function __construct(int $amount , string $currency){
+
+          if($amount <0 ){
+
+               throw new \InvalidArgumentException ("Amount can not negative");
+          }
+
+          $this->amount = $amount;
+          $this->currency = $currency;
 
     }
 
-    public function amount()
+    public static function of(int $amount):self
     {
-        return 150_000;
+             return new self ($amount , "Rial");
     }
 
-    public function currency()
+    public function amount():int
     {
-        return "Rial";
+        return  $this->amount;
+    }
+
+    public function currency():string
+    {
+        return $this->currency;
     }
 }
