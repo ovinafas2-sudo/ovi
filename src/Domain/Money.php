@@ -4,25 +4,19 @@ namespace Booking\Domain;
 
 
 class Money
-{
-    private readonly int $amount; // Price
-    private readonly string $currency; // Currency - Rial, Toman, Dollar
-
-    public function __construct(int $amount , string $currency){
-
-          if($amount <0 ){
-
-               throw new \InvalidArgumentException ("Amount can not negative");
-          }
-
-          $this->amount = $amount;
-          $this->currency = $currency;
-
+{    
+    public function __construct(
+        private readonly int $amount,
+        private readonly string $currency
+    ){
+        if($amount <0 ){
+            throw new \InvalidArgumentException ("Amount can not negative");
+        }
     }
 
     public static function of(int $amount):self
     {
-             return new self ($amount , "Rial");
+        return new self ($amount , "Rial");
     }
 
     public function amount():int
@@ -33,5 +27,10 @@ class Money
     public function currency():string
     {
         return $this->currency;
+    }
+
+    public static function zero()
+    {
+        
     }
 }
