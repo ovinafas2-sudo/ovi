@@ -29,23 +29,47 @@ class Money
         return $this->currency;
     }
 
-    public static function zero()
+    public static function zero():self
     {
+
+        return new self(0 , "Rial");
 
     }
 
-    public function add()
+    public function isZero():bool
     {
+
+          return $this->amount === 0;
 
     }
 
-    public function subtract()
+    public function add(self $money):self
     {
-
-    }
-
-    public function equals()
-    {
+        $result = $this->amount  +  $money->amount;
+        return new self ($result , $this->currency);
         
+               
+    }
+
+    public function subtract( self $money ):self
+    {
+         $result = $this->amount - $money->amount;
+         return new self($result , $this->currency);
+    }
+
+    public function equals(self $money):self
+    {
+        return  $this->amount === $money->amount   &&  $this->currency === $money->currency ;
+                
+    }
+
+    public function checkCurrency(self $money):void
+    {
+
+         if($this->currency !== $money->currency)
+         {
+             throw new InvalidArgumentException("متفاوت بودن واحد پولی ") ;
+
+         }
     }
 }
