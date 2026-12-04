@@ -59,3 +59,15 @@ test("compare two moneis", function () {
     assert_same(false, Money::of(1_000)->equals(Money::of(1_000, "USD")), "is not equal");
 });
 
+test("test if new Money amount was negative ", function () {
+    assert_throws(fn() => (new Money(-200, "Rial")), InvalidArgumentException::class, "negative amount on constructor");
+});
+
+test("test for constructor arguments (if currency was null)", function() {
+    assert_throws(fn() => (new Money(-200)), InvalidArgumentException::class, "without currency");
+});
+
+
+test("negative amount on (of)method", function () {
+    assert_throws(fn() => Money::of(-200), InvalidArgumentException::class, "negative amount without currency");
+});

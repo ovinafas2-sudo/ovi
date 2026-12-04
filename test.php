@@ -4,6 +4,10 @@
     $m1 = Money::of(1000 , "Rial");
     $m2=  Money::of(1000 , "Usd");
 
-    echo $m1->add($m2)->amount();
+    try{
+        $result =  $m1->add($m2)->amount();
+    }catch(Exception $e){
+        echo $e->getMessage();
+    }
 
     
