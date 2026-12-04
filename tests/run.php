@@ -43,5 +43,6 @@ function assert_throws(callable $fn, string $exceptionClass, $message = '')
 
 echo str_repeat('_', 46).PHP_EOL;
 require __DIR__ . '/domain_money_test.php';
+require __DIR__ . '/domain_timeslot_test.php';
 echo str_repeat('_', 46).PHP_EOL;
 printf("result: %d success | %d failed".PHP_EOL, $GLOBALS['__passed'], $GLOBALS['__failed']);
