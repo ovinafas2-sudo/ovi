@@ -26,12 +26,11 @@ test("add some money", function () {
     $money1 = Money::of(200_000);
     $money2 = Money::of(150_000);
     $new_amount = $money1->add($money2)->amount();
-});
 
-//     assert_same(350_000, $new_amount, "sum");
-//     assert_same(500_000, Money::of(300_000)->add(Money::of(200_000))->amount(), "sum");
-//     assert_same(700, Money::of(700)->add(Money::zero())->amount());
-// });
+    assert_same(350_000, $new_amount, "sum");
+    assert_same(500_000, Money::of(300_000)->add(Money::of(200_000))->amount(), "sum");
+    assert_same(700, Money::of(700)->add(Money::zero())->amount());
+});
 
 test("subtract Money", function() {
     assert_same(50_000, Money::of(150_000)->subtract(Money::of(100_000))->amount());
@@ -55,8 +54,8 @@ test("test if currency is not same", function() {
 });
 
 test("compare two moneis", function () {
-    assert_same(true, Money::of(1_000)->equals(Money_of(1_000)), "is equal");
-    assert_same(false, Money::of(1_000)->equals(Money_of(2_000)), "is not equal");
-    assert_same(false, Money::of(1_000)->equals(Money_of(1_000, "USD")), "is not equal");
+    assert_same(true, Money::of(1_000)->equals(Money::of(1_000)), "is equal");
+    assert_same(false, Money::of(1_000)->equals(Money::of(2_000)), "is not equal");
+    assert_same(false, Money::of(1_000)->equals(Money::of(1_000, "USD")), "is not equal");
 });
 

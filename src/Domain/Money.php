@@ -1,6 +1,7 @@
 <?php
 
 namespace Booking\Domain;
+use InvalidArgumentException;
 
 
 class Money
@@ -10,13 +11,13 @@ class Money
         private readonly string $currency
     ){
         if($amount <0 ){
-            throw new \InvalidArgumentException ("Amount can not negative");
+            throw new InvalidArgumentException ("Amount can not negative");
         }
     }
 
-    public static function of(int $amount):self
+    public static function of(int $amount , string $currency="Rial"):self
     {
-        return new self ($amount , "Rial");
+        return new self ($amount , $currency);
     }
 
     public function amount():int
@@ -44,7 +45,8 @@ class Money
     }
 
     public function add(self $money):self
-    {
+    {   
+        $this->checkCurrency($money);
         $result = $this->amount  +  $money->amount;
         return new self ($result , $this->currency);
         
@@ -53,11 +55,12 @@ class Money
 
     public function subtract( self $money ):self
     {
+        $this->checkCurrency($money);
          $result = $this->amount - $money->amount;
          return new self($result , $this->currency);
     }
 
-    public function equals(self $money):self
+    public function equals(self $money):bool
     {
         return  $this->amount === $money->amount   &&  $this->currency === $money->currency ;
                 
@@ -68,7 +71,7 @@ class Money
 
          if($this->currency !== $money->currency)
          {
-             throw new InvalidArgumentException("متفاوت بودن واحد پولی ") ;
+             throw new  InvalidArgumentException("متفاوت بودن واحد پولی ") ;
 
          }
     }
