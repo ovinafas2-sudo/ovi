@@ -3,25 +3,11 @@
 namespace Booking\Domain;
 use InvalidArgumentException;
 
-/*
-properties + 
-from()
-durationMinutes()
-format()
-*/
-
-
 class TimeSlot
 {
-    private readonly string $start;
-    private readonly string $end;
- 
-    public function __construct(string $start , string $end)
-    {
-
-        $this->start=$start;
-        $this->end=$end;
-    }
+    public function __construct(
+        private readonly string $start ,
+        private readonly string $end){}
 
     public static function from (string $start , string $end):self
     {
@@ -37,14 +23,14 @@ class TimeSlot
         }
 
         
-         if($start >= $end)
-         {
-             throw new InvalidArgumentException("invalid time slot");
+        if($start >= $end)
+        {
+            throw new InvalidArgumentException("invalid time slot");
 
-           
-         }
         
-         return new self ($start , $end); 
+        }
+        
+        return new self ($start , $end); 
 
     }
 
@@ -73,10 +59,9 @@ class TimeSlot
 
     public  function durationMinutes():int
     {
-
         return $this->toMinutes($this->end) -  $this->toMinutes($this->start);
     }
 
-
+    
 }
 

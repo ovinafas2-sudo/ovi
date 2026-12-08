@@ -73,3 +73,9 @@ class Money
         }
     }
 }
+
+
+$money = new Money(100); // object self()
+$money->amount(); // 
+$a = Money::of(200); // object  $this->
+$a->amount();
